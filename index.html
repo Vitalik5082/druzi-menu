@@ -1890,9 +1890,11 @@ document.getElementById('logoBtn').addEventListener('click',()=>{
 @keyframes hwBugWiggle{0%,100%{transform:translate(-50%,-30%) rotate(-4deg);}50%{transform:translate(-50%,-30%) rotate(4deg);}}
 @media (prefers-reduced-motion:reduce){.hw-dropspider{display:none!important;}}
 .hw-sleigh{position:fixed;top:11vh;left:-28vw;z-index:9996;pointer-events:none;display:flex;align-items:flex-end;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45));animation:hwSleighFly 16s linear forwards;}
-.hw-sleigh .hw-santa{font-size:30px;line-height:1;margin-right:-2px;}
-.hw-sleigh .hw-deer{font-size:26px;line-height:1;display:inline-block;animation:hwGallop .5s ease-in-out infinite;}
-@keyframes hwGallop{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+.hw-sleigh .hw-santa-rig{position:relative;display:inline-block;width:32px;height:34px;margin-right:2px;}
+.hw-sleigh .hw-sled{position:absolute;left:0;bottom:0;font-size:30px;line-height:1;transform:scaleX(-1);}
+.hw-sleigh .hw-santa-body{position:absolute;left:2px;bottom:13px;font-size:19px;line-height:1;}
+.hw-sleigh .hw-deer{font-size:26px;line-height:1;display:inline-block;transform:scaleX(-1);animation:hwGallop .5s ease-in-out infinite;}
+@keyframes hwGallop{0%,100%{transform:scaleX(-1) translateY(0);}50%{transform:scaleX(-1) translateY(-5px);}}
 @keyframes hwSleighFly{0%{left:-28vw;top:12vh;}100%{left:120vw;top:9vh;}}
 .hw-gift{position:fixed;font-size:19px;z-index:9995;pointer-events:none;animation:hwGiftFall 2.3s ease-in forwards;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4));}
 @keyframes hwGiftFall{0%{transform:translateY(0) rotate(0deg);opacity:1;}100%{transform:translateY(58vh) rotate(380deg);opacity:0;}}
@@ -2007,15 +2009,16 @@ document.getElementById('logoBtn').addEventListener('click',()=>{
           if(document.querySelector('.hw-sleigh'))return;
           var el=document.createElement('div');
           el.className='hw-sleigh';
-          // Рух зліва→праворуч, тож олені (ведуть) мають бути праворуч від саней (їдуть позаду) —
-          // у DOM зліва-праворуч це: сани+Санта, потім олені, зі збитою фазою підстрибування для
-          // ефекту бігу "врізнобій", а не синхронного стрибка.
-          el.innerHTML='<span class="hw-santa">🛷🎅</span>'
+          // Рух зліва→праворуч: 🦌 за замовчуванням дивиться вліво, тож дзеркалимо (scaleX(-1)),
+          // щоб олені "бігли" в напрямку руху, а не задом наперед. Санта — не окремий значок
+          // попереду саней, а накладений на 🛷 (трохи вище й лівіше), щоб виглядало, ніби сидить
+          // верхи на санях і тримає віжки оленів, які їдуть праворуч (попереду).
+          el.innerHTML='<span class="hw-santa-rig"><span class="hw-sled">🛷</span><span class="hw-santa-body">🎅</span></span>'
             +'<span class="hw-deer" style="animation-delay:0s">🦌</span>'
             +'<span class="hw-deer" style="animation-delay:.17s">🦌</span>'
             +'<span class="hw-deer" style="animation-delay:.34s">🦌</span>';
           document.body.appendChild(el);
-          var santaEl=el.querySelector('.hw-santa');
+          var santaEl=el.querySelector('.hw-santa-rig');
           var duration=16000;
           var giftEmoji=['🎁','🎀','⭐'];
           var dropTimer=setInterval(function(){
