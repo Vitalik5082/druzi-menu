@@ -932,8 +932,9 @@ async function addItem(){
   if(!authToken){showAlert('Не авторизовано','error');return;}
   const name=document.getElementById('fName').value.trim();
   const price=parseFloat(document.getElementById('fPrice').value);
-  if(!name||!price){showAlert('Заповни назву та ціну!','error');return;}
-  const fVarJSON=getVariantsJSON('f');const hasV=fVariants.length>0;const row={name,description:document.getElementById('fDesc').value.trim(),price:hasV?(fVariants[0].price):price,weight:document.getElementById('fWeight').value.trim(),category:document.getElementById('fCategory').value,subcategory:document.getElementById('fSubcategory').value,emoji:document.getElementById('fEmoji').value.trim(),badge:document.getElementById('fBadge').value,prep_time:document.getElementById('fTime').value.trim(),image_url:document.getElementById('fImage').value.trim(),image_pos:document.getElementById('fImagePos').value,variants:fVarJSON||null,is_active:true,calories:numOrNull('fCalories'),protein:numOrNull('fProtein'),fat:numOrNull('fFat'),carbs:numOrNull('fCarbs')};
+  const fVarJSON=getVariantsJSON('f');const hasV=fVariants.length>0;
+  if(!name||(!price&&!hasV)){showAlert('Заповни назву та ціну!','error');return;}
+  const row={name,description:document.getElementById('fDesc').value.trim(),price:hasV?(fVariants[0].price):price,weight:document.getElementById('fWeight').value.trim(),category:document.getElementById('fCategory').value,subcategory:document.getElementById('fSubcategory').value,emoji:document.getElementById('fEmoji').value.trim(),badge:document.getElementById('fBadge').value,prep_time:document.getElementById('fTime').value.trim(),image_url:document.getElementById('fImage').value.trim(),image_pos:document.getElementById('fImagePos').value,variants:fVarJSON||null,is_active:true,calories:numOrNull('fCalories'),protein:numOrNull('fProtein'),fat:numOrNull('fFat'),carbs:numOrNull('fCarbs')};
   const{error}=await dbPost('menu_items',row);
   if(error){showAlert('Помилка: '+(error.message||JSON.stringify(error)),'error');return;}
   showAlert('✅ Страву додано!','success');
@@ -1014,7 +1015,7 @@ async function saveEdit(){
   closeEdit();showAlert('✅ Збережено!','success');clearCache();loadAdminItems();
 }
 
-function showAlert(msg,type){const el=document.getElementById('adminAlert');el.innerHTML=`<div class="alert alert-${type}">${msg}</div>`;setTimeout(()=>el.innerHTML='',3000);}
+function showAlert(msg,type){const el=document.getElementById('adminAlert');el.innerHTML=`<div class="alert alert-${type}">${msg}</div>`;el.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>el.innerHTML='',type==='error'?8000:3000);}
 
 
 // ===== HELPERS =====
