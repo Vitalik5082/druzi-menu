@@ -933,10 +933,16 @@ async function addItem(){
   const name=document.getElementById('fName').value.trim();
   const price=parseFloat(document.getElementById('fPrice').value);
   const fVarJSON=getVariantsJSON('f');const hasV=fVariants.length>0;
-  if(!name||(!price&&!hasV)){showAlert('Заповни назву та ціну!','error');return;}
+  const missing=[];if(!name)missing.push('Назва');if(!price&&!hasV)missing.push('Ціна (або варіанти розміру)');
+  if(missing.length){showAlert('Не вистачає: '+missing.join(', '),'error');return;}
   const row={name,description:document.getElementById('fDesc').value.trim(),price:hasV?(fVariants[0].price):price,weight:document.getElementById('fWeight').value.trim(),category:document.getElementById('fCategory').value,subcategory:document.getElementById('fSubcategory').value,emoji:document.getElementById('fEmoji').value.trim(),badge:document.getElementById('fBadge').value,prep_time:document.getElementById('fTime').value.trim(),image_url:document.getElementById('fImage').value.trim(),image_pos:document.getElementById('fImagePos').value,variants:fVarJSON||null,is_active:true,calories:numOrNull('fCalories'),protein:numOrNull('fProtein'),fat:numOrNull('fFat'),carbs:numOrNull('fCarbs')};
   const{error}=await dbPost('menu_items',row);
-  if(error){showAlert('Помилка: '+(error.message||JSON.stringify(error)),'error');return;}
+  if(error){
+    const col=((error.message||'').match(/column "(\w+)"/)||[])[1];
+    const FIELD_UA={name:'Назва',price:'Ціна',category:'Категорія',subcategory:'Підкатегорія',weight:'Вага',description:'Опис',emoji:'Emoji',badge:'Мітка',prep_time:'Час приготування',image_url:'Фото URL',variants:'Варіанти',calories:'Калорії',protein:'Білки',fat:'Жири',carbs:'Вуглеводи'};
+    showAlert(col&&FIELD_UA[col]?'Не збережено. Не вистачає поля: '+FIELD_UA[col]:'Не збережено: '+(error.message||JSON.stringify(error)),'error');
+    return;
+  }
   showAlert('✅ Страву додано!','success');
   ['fName','fDesc','fPrice','fWeight','fEmoji','fTime','fImage','fCalories','fProtein','fFat','fCarbs'].forEach(id=>document.getElementById(id).value='');fVariants=[];renderVariantsList('f');
   document.getElementById('fPreview').style.display='none';clearCache();loadAdminItems();
