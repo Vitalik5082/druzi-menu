@@ -1767,7 +1767,7 @@ applyLang();updateStatus();setInterval(updateStatus,60000);
 // приховати вкладку аналітики, якщо вимкнена
 if(!ANALYTICS_ENABLED){var _aTab=document.getElementById('analyticsTab');if(_aTab)_aTab.style.display='none';}
 trackVisit();
-loadBanner();
+document.addEventListener('DOMContentLoaded', loadBanner);
 initCarousel();
 
 // Init subcategory selects
