@@ -370,6 +370,7 @@ textarea{resize:vertical;min-height:60px;}
             <option value="Суші та роли">🍣 Суші та роли</option>
             <option value="Піца">🍕 Піца</option>
             <option value="Бургери">🍔 Бургери</option>
+            <option value="Перші страви">🥣 Перші страви</option>
             <option value="Їжа">🍽️ Їжа</option>
             <option value="Алкоголь">🍷 Алкоголь</option>
             <option value="Безалкогольні напої">🧃 Безалкогольні напої</option>
@@ -500,6 +501,7 @@ textarea{resize:vertical;min-height:60px;}
           <option value="Суші та роли">🍣 Суші та роли</option>
           <option value="Піца">🍕 Піца</option>
           <option value="Бургери">🍔 Бургери</option>
+          <option value="Перші страви">🥣 Перші страви</option>
           <option value="Їжа">🍽️ Їжа</option>
           <option value="Алкоголь">🍷 Алкоголь</option>
           <option value="Безалкогольні напої">🧃 Безалкогольні напої</option>
@@ -595,19 +597,20 @@ const SUBCATS={
   'Алкоголь':['Пиво','Коктейлі','Short Drinks','Міцний алкоголь'],
   'Безалкогольні напої':['Гарячі напої','Холодні напої'],
   'Кальян':['Кальян'],
-  'Бургери':['Бургери']
+  'Бургери':['Бургери'],
+  'Перші страви':['Супи']
 };
 
 const T={
   md:{fav:'Favorite',back:'Înapoi',menu:'MENIU',contacts:'CONTACTE',address:'Adresa',phone:'Telefon',hours:'Program',wifi:'WiFi · apasă pentru conectare',days:'Lu–Du',search:'Caută în tot meniu...',open:'Deschis acum',closed:'Închis',empty:'Nimic aici 🍽️',nofound:'Nu s-a găsit nimic 🔍',goMenu:'🍽️ Mergi la meniu',noFav:'Nu ai favorite încă ❤️',popular:'🔥 Popular',sub:'Bar Narghilea · Mohyliv-Podilskyi',
-    cats:{'Суші та роли':'Sushi & Rulouri','Піца':'Pizza','Бургери':'Burgeri','Їжа':'Mâncare','Алкоголь':'Alcool','Безалкогольні напої':'Băuturi','Кальян':'Narghilea'},
+    cats:{'Перші страви':'Supe','Суші та роли':'Sushi & Rulouri','Піца':'Pizza','Бургери':'Burgeri','Їжа':'Mâncare','Алкоголь':'Alcool','Безалкогольні напої':'Băuturi','Кальян':'Narghilea'},
     catDescs:{'Суші та роли':'Rulouri clasice și originale','Піца':'Aluat subțire, rețete originale','Бургери':'Burgeri de autor','Їжа':'Feluri principale și gustări','Алкоголь':'Vin, bere, cocktailuri','Безалкогольні напої':'Limonade, smoothie, cafea','Кальян':'Tutun premium și mixuri'}},
   
   uk:{fav:'Улюблене',back:'Назад',menu:'МЕНЮ',contacts:'КОНТАКТИ',address:'Адреса',phone:'Телефон',hours:'Робочий час',wifi:'WiFi · натисни щоб підключитись',days:'Пн–Нд',search:'Пошук по всьому меню...',open:'Зараз відкрито',closed:'Зачинено',empty:'Поки тут порожньо 🍽️',nofound:'Нічого не знайдено 🔍',goMenu:'🍽️ Перейти до меню',noFav:'Поки немає улюблених ❤️',popular:'🔥 Популярне',sub:'Кальян-бар · Могилів-Подільський',
-    cats:{'Суші та роли':'Суші та роли','Піца':'Піца','Бургери':'Бургери','Їжа':'Їжа','Алкоголь':'Алкоголь','Безалкогольні напої':'Безалкогольні напої','Кальян':'Кальян'},
+    cats:{'Перші страви':'Перші страви','Суші та роли':'Суші та роли','Піца':'Піца','Бургери':'Бургери','Їжа':'Їжа','Алкоголь':'Алкоголь','Безалкогольні напої':'Безалкогольні напої','Кальян':'Кальян'},
     catDescs:{'Суші та роли':'Класичні та авторські роли','Піца':'Тонке тісто, авторські рецепти','Бургери':'Авторські бургери','Їжа':'Основні страви та закуски','Алкоголь':'Вино, пиво, коктейлі','Безалкогольні напої':'Лимонади, смузі, кава','Кальян':'Преміум тютюн та міксти','Бургери':'Авторські бургери'}},
   en:{fav:'Favorites',back:'Back',menu:'MENU',contacts:'CONTACTS',address:'Address',phone:'Phone',hours:'Working hours',wifi:'WiFi · tap to connect',days:'Mon–Sun',search:'Search all menu...',open:'Open now',closed:'Closed',empty:'Nothing here yet 🍽️',nofound:'Nothing found 🔍',goMenu:'🍽️ Go to menu',noFav:'No favorites yet ❤️',popular:'🔥 Popular',sub:'Hookah bar · Mohyliv-Podilskyi',
-    cats:{'Суші та роли':'Sushi & Rolls','Піца':'Pizza','Бургери':'Burgers','Їжа':'Food','Алкоголь':'Alcohol','Безалкогольні напої':'Non-alcoholic','Кальян':'Hookah'},
+    cats:{'Перші страви':'First courses','Суші та роли':'Sushi & Rolls','Піца':'Pizza','Бургери':'Burgers','Їжа':'Food','Алкоголь':'Alcohol','Безалкогольні напої':'Non-alcoholic','Кальян':'Hookah'},
     catDescs:{'Суші та роли':'Classic and original rolls','Піца':'Thin crust, original recipes','Бургери':'Handcrafted burgers','Їжа':'Main dishes & snacks','Алкоголь':'Wine, beer, cocktails','Безалкогольні напої':'Lemonades, smoothies, coffee','Кальян':'Premium tobacco & mixes','Бургери':'Handcrafted burgers'}}
 };
 
@@ -684,6 +687,7 @@ const CATS=[
   {key:'Суші та роли',icon:'🍣',bg:'#fff8ed'},
   {key:'Піца',icon:'🍕',bg:'#fff0f0'},
   {key:'Бургери',icon:'🍔',bg:'#fff3e0'},
+  {key:'Перші страви',icon:'🥣',bg:'#fff8e1'},
   {key:'Їжа',icon:'🍽️',bg:'#f0fff4'},
   {key:'Алкоголь',icon:'🍷',bg:'#f5f0ff'},
   {key:'Безалкогольні напої',icon:'🧃',bg:'#f0f9ff'},
@@ -975,9 +979,9 @@ function renderAdmin(data,q){
         <div class="admin-item-price">${item.price} грн</div>
       </div>
       <div class="admin-item-btns">
-        <button class="toggle ${active?'on':'off'}" onclick="toggleItem('${item.name.replace(/'/g,"\'")}',${active})"></button>
-        <button class="btn-edit" onclick='openEdit(${JSON.stringify(item)})'>✏️</button>
-        <button class="btn-danger" onclick="deleteItem('${item.name.replace(/'/g,"\'").replace(/"/g,"&quot;")}')">✕</button>
+        <button class="toggle ${active?'on':'off'}" data-name="${attrEsc(item.name)}" onclick="toggleItem(this.dataset.name,${active})"></button>
+        <button class="btn-edit" data-name="${attrEsc(item.name)}" onclick="openEditByName(this.dataset.name)">✏️</button>
+        <button class="btn-danger" data-name="${attrEsc(item.name)}" onclick="deleteItem(this.dataset.name)">✕</button>
       </div>
     </div>`;
   });
@@ -991,6 +995,10 @@ async function deleteItem(name){
   if(error){showAlert('Помилка: '+JSON.stringify(error),'error');return;}
   showAlert('🗑️ Видалено!','success');clearCache();loadAdminItems();
 }
+
+function attrEsc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function openEditByName(name){const it=(window._adminAll||[]).find(i=>i.name===name);if(it)openEdit(it);}
 
 function openEdit(item){
   document.getElementById('eOrigName').value=item.name;
